@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoTag Camera — Privacy Policy</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --border: #d2d2d7;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --radius: 12px;
+      --max-w: 720px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --border: #38383a;
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --accent: #2997ff;
+        --accent-hover: #3aa0ff;
+      }
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      padding: 40px 20px 80px;
+    }
+
+    header {
+      max-width: var(--max-w);
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1a73e8 0%, #0052b5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-icon svg { width: 26px; height: 26px; fill: #ffffff; }
+
+    .app-name {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .lang-select-wrap {
+      position: relative;
+    }
+
+    select#langSelect {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 36px 8px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select#langSelect:focus { border-color: var(--accent); }
+
+    .lang-select-wrap::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--muted);
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .policy-header {
+      padding: 32px 32px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .policy-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .policy-body {
+      padding: 24px 32px 32px;
+    }
+
+    .policy-body section {
+      margin-bottom: 28px;
+    }
+
+    .policy-body section:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-body h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .policy-body p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .policy-body ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    .policy-body ul li {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .policy-body ul li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(52, 199, 89, 0.15);
+      color: #34c759;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge { background: rgba(52, 199, 89, 0.2); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 12px 60px; }
+      .policy-header, .policy-body { padding: 20px 20px; }
+      .policy-header { padding-bottom: 16px; }
+      .policy-title { font-size: 22px; }
+    }
+
+    [lang-content] { display: none; }
+    [lang-content].active { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-brand">
+    <div class="app-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+        <circle cx="19" cy="5" r="3" fill="rgba(255,255,255,0.7)"/>
+        <path d="M19 3.5c-.83 0-1.5.67-1.5 1.5S18.17 6.5 19 6.5 20.5 5.83 20.5 5 19.83 3.5 19 3.5z" fill="white"/>
+      </svg>
+    </div>
+    <span class="app-name">GeoTag Camera</span>
+  </div>
+  <div class="lang-select-wrap">
+    <select id="langSelect" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="hi">हिन्दी</option>
+      <option value="it">Italiano</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="pt-BR">Português (BR)</option>
+      <option value="ru">Русский</option>
+      <option value="uk">Українська</option>
+      <option value="zh-Hans">简体中文</option>
+    </select>
+  </div>
+</header>
+
+<main>
+  <div class="policy-header">
+    <div lang-content="en" class="active">
+      <div class="badge">Privacy</div>
+      <h1 class="policy-title">Privacy Policy</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; Effective April 7, 2025</p>
+    </div>
+    <div lang-content="de">
+      <div class="badge">Datenschutz</div>
+      <h1 class="policy-title">Datenschutzerklärung</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; In Kraft seit 7. April 2025</p>
+    </div>
+    <div lang-content="es">
+      <div class="badge">Privacidad</div>
+      <h1 class="policy-title">Política de Privacidad</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; Vigente desde el 7 de abril de 2025</p>
+    </div>
+    <div lang-content="fr">
+      <div class="badge">Confidentialité</div>
+      <h1 class="policy-title">Politique de Confidentialité</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; En vigueur depuis le 7 avril 2025</p>
+    </div>
+    <div lang-content="hi">
+      <div class="badge">गोपनीयता</div>
+      <h1 class="policy-title">गोपनीयता नीति</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; प्रभावी 7 अप्रैल 2025 से</p>
+    </div>
+    <div lang-content="it">
+      <div class="badge">Privacy</div>
+      <h1 class="policy-title">Informativa sulla Privacy</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; In vigore dal 7 aprile 2025</p>
+    </div>
+    <div lang-content="ja">
+      <div class="badge">プライバシー</div>
+      <h1 class="policy-title">プライバシーポリシー</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; 2025年4月7日より有効</p>
+    </div>
+    <div lang-content="ko">
+      <div class="badge">개인정보</div>
+      <h1 class="policy-title">개인정보 처리방침</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; 2025년 4월 7일부터 적용</p>
+    </div>
+    <div lang-content="pt-BR">
+      <div class="badge">Privacidade</div>
+      <h1 class="policy-title">Política de Privacidade</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; Em vigor desde 7 de abril de 2025</p>
+    </div>
+    <div lang-content="ru">
+      <div class="badge">Конфиденциальность</div>
+      <h1 class="policy-title">Политика конфиденциальности</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; Действует с 7 апреля 2025 года</p>
+    </div>
+    <div lang-content="uk">
+      <div class="badge">Конфіденційність</div>
+      <h1 class="policy-title">Політика конфіденційності</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; Діє з 7 квітня 2025 року</p>
+    </div>
+    <div lang-content="zh-Hans">
+      <div class="badge">隐私</div>
+      <h1 class="policy-title">隐私政策</h1>
+      <p class="policy-meta">GeoTag Camera &nbsp;·&nbsp; 自2025年4月7日起生效</p>
+    </div>
+  </div>
+
+  <div class="policy-body">
+
+    <!-- ENGLISH -->
+    <div lang-content="en" class="active">
+      <section>
+        <h2>Overview</h2>
+        <p>GeoTag Camera is a privacy-first app. We do not collect, transmit, or store any personal data on external servers. Everything stays on your device.</p>
+      </section>
+      <section>
+        <h2>Data We Do Not Collect</h2>
+        <p>We do not collect:</p>
+        <ul>
+          <li>Personal information (name, email, account)</li>
+          <li>Location history or GPS tracks</li>
+          <li>Photos or image content</li>
+          <li>Usage analytics or crash reports sent to us</li>
+          <li>Advertising identifiers</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Permissions We Request</h2>
+        <p><strong>Camera</strong> — Required to take photos. Images are processed entirely on-device and saved to your photo library. We never access or store camera data on any server.</p>
+        <p style="margin-top:10px"><strong>Location</strong> — Used to embed GPS coordinates, address, and altitude into photo metadata (EXIF). Your location is read once per photo capture and is never stored by us or transmitted anywhere.</p>
+        <p style="margin-top:10px"><strong>Photo Library</strong> — Required to save geotagged photos to your camera roll and, optionally, to import existing photos for retagging. We do not read or transmit your photos.</p>
+      </section>
+      <section>
+        <h2>Third-Party Services</h2>
+        <p>GeoTag Camera does not integrate any third-party analytics, advertising, or tracking SDKs. No data is shared with third parties.</p>
+      </section>
+      <section>
+        <h2>Children's Privacy</h2>
+        <p>This app does not knowingly collect any information from children under the age of 13.</p>
+      </section>
+      <section>
+        <h2>Changes to This Policy</h2>
+        <p>If we update this policy, the new version will be published at this URL. We encourage you to review it periodically.</p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p>Questions about privacy? Reach us at <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- GERMAN -->
+    <div lang-content="de">
+      <section>
+        <h2>Überblick</h2>
+        <p>GeoTag Camera ist eine datenschutzorientierte App. Wir erfassen, übertragen oder speichern keine personenbezogenen Daten auf externen Servern. Alles bleibt auf Ihrem Gerät.</p>
+      </section>
+      <section>
+        <h2>Daten, die wir nicht erheben</h2>
+        <p>Wir erheben nicht:</p>
+        <ul>
+          <li>Persönliche Daten (Name, E-Mail, Konto)</li>
+          <li>Standortverlauf oder GPS-Tracks</li>
+          <li>Fotos oder Bildinhalte</li>
+          <li>Nutzungsanalysen oder Absturzberichte</li>
+          <li>Werbe-IDs</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Angeforderte Berechtigungen</h2>
+        <p><strong>Kamera</strong> — Zum Aufnehmen von Fotos erforderlich. Bilder werden vollständig auf dem Gerät verarbeitet und in Ihrer Fotobibliothek gespeichert.</p>
+        <p style="margin-top:10px"><strong>Standort</strong> — Wird verwendet, um GPS-Koordinaten, Adresse und Höhe in die Foto-Metadaten (EXIF) einzubetten. Ihr Standort wird einmalig pro Aufnahme gelesen und niemals von uns gespeichert oder übermittelt.</p>
+        <p style="margin-top:10px"><strong>Fotobibliothek</strong> — Erforderlich, um geotaggte Fotos in Ihrer Kamerarolle zu speichern und optional vorhandene Fotos zu importieren. Wir lesen oder übertragen Ihre Fotos nicht.</p>
+      </section>
+      <section>
+        <h2>Drittanbieter-Dienste</h2>
+        <p>GeoTag Camera integriert keine Drittanbieter-Analyse-, Werbe- oder Tracking-SDKs. Es werden keine Daten an Dritte weitergegeben.</p>
+      </section>
+      <section>
+        <h2>Datenschutz für Kinder</h2>
+        <p>Diese App erfasst wissentlich keine Daten von Kindern unter 13 Jahren.</p>
+      </section>
+      <section>
+        <h2>Änderungen dieser Richtlinie</h2>
+        <p>Wenn wir diese Richtlinie aktualisieren, wird die neue Version unter dieser URL veröffentlicht.</p>
+      </section>
+      <section>
+        <h2>Kontakt</h2>
+        <p>Fragen zum Datenschutz? Kontaktieren Sie uns unter <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- SPANISH -->
+    <div lang-content="es">
+      <section>
+        <h2>Resumen</h2>
+        <p>GeoTag Camera es una app centrada en la privacidad. No recopilamos, transmitimos ni almacenamos ningún dato personal en servidores externos. Todo permanece en tu dispositivo.</p>
+      </section>
+      <section>
+        <h2>Datos que no recopilamos</h2>
+        <p>No recopilamos:</p>
+        <ul>
+          <li>Información personal (nombre, correo electrónico, cuenta)</li>
+          <li>Historial de ubicación o rutas GPS</li>
+          <li>Fotos o contenido de imágenes</li>
+          <li>Análisis de uso o informes de fallos</li>
+          <li>Identificadores publicitarios</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Permisos que solicitamos</h2>
+        <p><strong>Cámara</strong> — Necesario para tomar fotos. Las imágenes se procesan completamente en el dispositivo y se guardan en tu fototeca.</p>
+        <p style="margin-top:10px"><strong>Ubicación</strong> — Se utiliza para incrustar coordenadas GPS, dirección y altitud en los metadatos de la foto (EXIF). Tu ubicación se lee una vez por captura y nunca la almacenamos ni transmitimos.</p>
+        <p style="margin-top:10px"><strong>Fototeca</strong> — Necesario para guardar fotos geoetiquetadas en tu carrete y, opcionalmente, importar fotos existentes. No leemos ni transmitimos tus fotos.</p>
+      </section>
+      <section>
+        <h2>Servicios de terceros</h2>
+        <p>GeoTag Camera no integra SDKs de análisis, publicidad ni seguimiento de terceros. No se comparten datos con terceros.</p>
+      </section>
+      <section>
+        <h2>Privacidad infantil</h2>
+        <p>Esta app no recopila conscientemente información de menores de 13 años.</p>
+      </section>
+      <section>
+        <h2>Cambios en esta política</h2>
+        <p>Si actualizamos esta política, la nueva versión se publicará en esta URL.</p>
+      </section>
+      <section>
+        <h2>Contacto</h2>
+        <p>¿Preguntas sobre privacidad? Escríbenos a <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- FRENCH -->
+    <div lang-content="fr">
+      <section>
+        <h2>Aperçu</h2>
+        <p>GeoTag Camera est une application axée sur la confidentialité. Nous ne collectons, ne transmettons ni ne stockons aucune donnée personnelle sur des serveurs externes. Tout reste sur votre appareil.</p>
+      </section>
+      <section>
+        <h2>Données que nous ne collectons pas</h2>
+        <p>Nous ne collectons pas :</p>
+        <ul>
+          <li>Informations personnelles (nom, e-mail, compte)</li>
+          <li>Historique de localisation ou traces GPS</li>
+          <li>Photos ou contenu d'images</li>
+          <li>Analyses d'utilisation ou rapports de plantage</li>
+          <li>Identifiants publicitaires</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Autorisations demandées</h2>
+        <p><strong>Appareil photo</strong> — Nécessaire pour prendre des photos. Les images sont traitées entièrement sur l'appareil et enregistrées dans votre bibliothèque de photos.</p>
+        <p style="margin-top:10px"><strong>Localisation</strong> — Utilisée pour intégrer les coordonnées GPS, l'adresse et l'altitude dans les métadonnées de la photo (EXIF). Votre localisation est lue une fois par prise de vue et n'est jamais stockée ni transmise.</p>
+        <p style="margin-top:10px"><strong>Photothèque</strong> — Nécessaire pour enregistrer les photos géolocalisées dans votre pellicule et, optionnellement, importer des photos existantes. Nous ne lisons ni ne transmettons vos photos.</p>
+      </section>
+      <section>
+        <h2>Services tiers</h2>
+        <p>GeoTag Camera n'intègre aucun SDK d'analyse, de publicité ou de suivi tiers. Aucune donnée n'est partagée avec des tiers.</p>
+      </section>
+      <section>
+        <h2>Confidentialité des enfants</h2>
+        <p>Cette application ne collecte sciemment aucune information auprès d'enfants de moins de 13 ans.</p>
+      </section>
+      <section>
+        <h2>Modifications de cette politique</h2>
+        <p>Si nous mettons à jour cette politique, la nouvelle version sera publiée à cette URL.</p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p>Questions sur la confidentialité ? Contactez-nous à <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- HINDI -->
+    <div lang-content="hi">
+      <section>
+        <h2>अवलोकन</h2>
+        <p>GeoTag Camera एक गोपनीयता-प्रथम ऐप है। हम किसी बाहरी सर्वर पर कोई व्यक्तिगत डेटा एकत्र, प्रेषित या संग्रहीत नहीं करते। सब कुछ आपके डिवाइस पर ही रहता है।</p>
+      </section>
+      <section>
+        <h2>डेटा जो हम एकत्र नहीं करते</h2>
+        <p>हम निम्नलिखित एकत्र नहीं करते:</p>
+        <ul>
+          <li>व्यक्तिगत जानकारी (नाम, ईमेल, खाता)</li>
+          <li>स्थान इतिहास या GPS ट्रैक</li>
+          <li>फ़ोटो या छवि सामग्री</li>
+          <li>उपयोग विश्लेषण या क्रैश रिपोर्ट</li>
+          <li>विज्ञापन पहचानकर्ता</li>
+        </ul>
+      </section>
+      <section>
+        <h2>हम जो अनुमतियाँ माँगते हैं</h2>
+        <p><strong>कैमरा</strong> — फ़ोटो लेने के लिए आवश्यक। छवियाँ पूरी तरह डिवाइस पर प्रोसेस होती हैं और आपकी फ़ोटो लाइब्रेरी में सहेजी जाती हैं।</p>
+        <p style="margin-top:10px"><strong>स्थान</strong> — फ़ोटो मेटाडेटा (EXIF) में GPS निर्देशांक, पता और ऊँचाई एम्बेड करने के लिए उपयोग किया जाता है। आपका स्थान प्रति फ़ोटो एक बार पढ़ा जाता है और कभी संग्रहीत या प्रेषित नहीं किया जाता।</p>
+        <p style="margin-top:10px"><strong>फ़ोटो लाइब्रेरी</strong> — जियोटैग की गई फ़ोटो कैमरा रोल में सहेजने और वैकल्पिक रूप से मौजूदा फ़ोटो आयात करने के लिए आवश्यक। हम आपकी फ़ोटो नहीं पढ़ते या प्रेषित नहीं करते।</p>
+      </section>
+      <section>
+        <h2>तृतीय-पक्ष सेवाएँ</h2>
+        <p>GeoTag Camera किसी भी तृतीय-पक्ष विश्लेषण, विज्ञापन, या ट्रैकिंग SDK को एकीकृत नहीं करता। किसी तृतीय पक्ष के साथ कोई डेटा साझा नहीं किया जाता।</p>
+      </section>
+      <section>
+        <h2>बच्चों की गोपनीयता</h2>
+        <p>यह ऐप जानबूझकर 13 वर्ष से कम आयु के बच्चों से कोई जानकारी एकत्र नहीं करता।</p>
+      </section>
+      <section>
+        <h2>इस नीति में परिवर्तन</h2>
+        <p>यदि हम इस नीति को अपडेट करते हैं, तो नया संस्करण इस URL पर प्रकाशित किया जाएगा।</p>
+      </section>
+      <section>
+        <h2>संपर्क</h2>
+        <p>गोपनीयता के बारे में प्रश्न? हमसे संपर्क करें <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- ITALIAN -->
+    <div lang-content="it">
+      <section>
+        <h2>Panoramica</h2>
+        <p>GeoTag Camera è un'app che mette la privacy al primo posto. Non raccogliamo, trasmettiamo né archiviamo dati personali su server esterni. Tutto rimane sul tuo dispositivo.</p>
+      </section>
+      <section>
+        <h2>Dati che non raccogliamo</h2>
+        <p>Non raccogliamo:</p>
+        <ul>
+          <li>Informazioni personali (nome, email, account)</li>
+          <li>Cronologia della posizione o tracce GPS</li>
+          <li>Foto o contenuto delle immagini</li>
+          <li>Analisi di utilizzo o segnalazioni di arresti anomali</li>
+          <li>Identificatori pubblicitari</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Autorizzazioni richieste</h2>
+        <p><strong>Fotocamera</strong> — Necessaria per scattare foto. Le immagini vengono elaborate interamente sul dispositivo e salvate nella tua libreria foto.</p>
+        <p style="margin-top:10px"><strong>Posizione</strong> — Utilizzata per incorporare coordinate GPS, indirizzo e altitudine nei metadati della foto (EXIF). La tua posizione viene letta una volta per ogni scatto e non viene mai archiviata o trasmessa.</p>
+        <p style="margin-top:10px"><strong>Libreria foto</strong> — Necessaria per salvare le foto geolocalizzate nel rullino fotografico e, facoltativamente, importare foto esistenti. Non leggiamo né trasmetttiamo le tue foto.</p>
+      </section>
+      <section>
+        <h2>Servizi di terze parti</h2>
+        <p>GeoTag Camera non integra SDK di analisi, pubblicità o tracciamento di terze parti. Nessun dato viene condiviso con terze parti.</p>
+      </section>
+      <section>
+        <h2>Privacy dei minori</h2>
+        <p>Questa app non raccoglie consapevolmente informazioni da bambini di età inferiore ai 13 anni.</p>
+      </section>
+      <section>
+        <h2>Modifiche a questa informativa</h2>
+        <p>Se aggiorniamo questa informativa, la nuova versione sarà pubblicata a questo URL.</p>
+      </section>
+      <section>
+        <h2>Contatto</h2>
+        <p>Domande sulla privacy? Contattaci a <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- JAPANESE -->
+    <div lang-content="ja">
+      <section>
+        <h2>概要</h2>
+        <p>GeoTag Cameraはプライバシーを最優先するアプリです。外部サーバーに個人データを収集・送信・保存することは一切ありません。すべてのデータはお使いのデバイス上に保持されます。</p>
+      </section>
+      <section>
+        <h2>収集しないデータ</h2>
+        <p>以下のデータは収集しません：</p>
+        <ul>
+          <li>個人情報（氏名、メールアドレス、アカウント）</li>
+          <li>位置履歴やGPSトラック</li>
+          <li>写真や画像コンテンツ</li>
+          <li>利用状況の分析やクラッシュレポート</li>
+          <li>広告識別子</li>
+        </ul>
+      </section>
+      <section>
+        <h2>要求するアクセス許可</h2>
+        <p><strong>カメラ</strong> — 写真撮影に必要です。画像はすべてデバイス上で処理され、フォトライブラリに保存されます。</p>
+        <p style="margin-top:10px"><strong>位置情報</strong> — 写真のメタデータ（EXIF）にGPS座標、住所、高度を埋め込むために使用します。位置情報は撮影ごとに一度だけ読み取られ、保存や送信は行いません。</p>
+        <p style="margin-top:10px"><strong>フォトライブラリ</strong> — ジオタグ付き写真をカメラロールに保存したり、既存の写真をインポートするために必要です。写真を読み取ったり送信したりすることはありません。</p>
+      </section>
+      <section>
+        <h2>サードパーティサービス</h2>
+        <p>GeoTag Cameraはサードパーティの分析・広告・トラッキングSDKを一切組み込んでいません。第三者とデータを共有することはありません。</p>
+      </section>
+      <section>
+        <h2>子どものプライバシー</h2>
+        <p>本アプリは13歳未満の子どもから意図的に情報を収集することはありません。</p>
+      </section>
+      <section>
+        <h2>本ポリシーの変更</h2>
+        <p>本ポリシーを更新する場合は、新しいバージョンをこのURLに公開します。</p>
+      </section>
+      <section>
+        <h2>お問い合わせ</h2>
+        <p>プライバシーに関するご質問は <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a> までご連絡ください。</p>
+      </section>
+    </div>
+
+    <!-- KOREAN -->
+    <div lang-content="ko">
+      <section>
+        <h2>개요</h2>
+        <p>GeoTag Camera는 개인정보 보호를 최우선으로 하는 앱입니다. 외부 서버에 개인 데이터를 수집, 전송, 저장하지 않습니다. 모든 데이터는 기기에 남습니다.</p>
+      </section>
+      <section>
+        <h2>수집하지 않는 데이터</h2>
+        <p>다음 데이터는 수집하지 않습니다:</p>
+        <ul>
+          <li>개인 정보 (이름, 이메일, 계정)</li>
+          <li>위치 기록 또는 GPS 경로</li>
+          <li>사진 또는 이미지 콘텐츠</li>
+          <li>사용 분석 또는 오류 보고서</li>
+          <li>광고 식별자</li>
+        </ul>
+      </section>
+      <section>
+        <h2>요청하는 권한</h2>
+        <p><strong>카메라</strong> — 사진 촬영에 필요합니다. 이미지는 기기에서 완전히 처리되어 사진 보관함에 저장됩니다.</p>
+        <p style="margin-top:10px"><strong>위치</strong> — 사진 메타데이터(EXIF)에 GPS 좌표, 주소, 고도를 삽입하는 데 사용됩니다. 위치 정보는 촬영마다 한 번만 읽히며 저장하거나 전송하지 않습니다.</p>
+        <p style="margin-top:10px"><strong>사진 보관함</strong> — 위치 태그가 지정된 사진을 카메라 롤에 저장하고 기존 사진을 가져오는 데 필요합니다. 사진을 읽거나 전송하지 않습니다.</p>
+      </section>
+      <section>
+        <h2>제3자 서비스</h2>
+        <p>GeoTag Camera는 제3자 분석, 광고 또는 추적 SDK를 통합하지 않습니다. 제3자와 데이터를 공유하지 않습니다.</p>
+      </section>
+      <section>
+        <h2>아동 개인정보 보호</h2>
+        <p>본 앱은 만 13세 미만 아동의 정보를 의도적으로 수집하지 않습니다.</p>
+      </section>
+      <section>
+        <h2>이 정책의 변경</h2>
+        <p>이 정책을 업데이트하는 경우 새 버전이 이 URL에 게시됩니다.</p>
+      </section>
+      <section>
+        <h2>문의</h2>
+        <p>개인정보에 관한 질문은 <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a> 로 연락해 주세요.</p>
+      </section>
+    </div>
+
+    <!-- PORTUGUESE BRAZIL -->
+    <div lang-content="pt-BR">
+      <section>
+        <h2>Visão Geral</h2>
+        <p>GeoTag Camera é um app que prioriza a privacidade. Não coletamos, transmitimos nem armazenamos dados pessoais em servidores externos. Tudo permanece no seu dispositivo.</p>
+      </section>
+      <section>
+        <h2>Dados que não coletamos</h2>
+        <p>Não coletamos:</p>
+        <ul>
+          <li>Informações pessoais (nome, e-mail, conta)</li>
+          <li>Histórico de localização ou trilhas GPS</li>
+          <li>Fotos ou conteúdo de imagens</li>
+          <li>Análises de uso ou relatórios de falhas</li>
+          <li>Identificadores de publicidade</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Permissões que solicitamos</h2>
+        <p><strong>Câmera</strong> — Necessária para tirar fotos. As imagens são processadas inteiramente no dispositivo e salvas na sua fototeca.</p>
+        <p style="margin-top:10px"><strong>Localização</strong> — Usada para incorporar coordenadas GPS, endereço e altitude nos metadados da foto (EXIF). Sua localização é lida uma vez por captura e nunca é armazenada ou transmitida.</p>
+        <p style="margin-top:10px"><strong>Fototeca</strong> — Necessária para salvar fotos geotagueadas no rolo da câmera e, opcionalmente, importar fotos existentes. Não lemos nem transmitimos suas fotos.</p>
+      </section>
+      <section>
+        <h2>Serviços de Terceiros</h2>
+        <p>GeoTag Camera não integra SDKs de análise, publicidade ou rastreamento de terceiros. Nenhum dado é compartilhado com terceiros.</p>
+      </section>
+      <section>
+        <h2>Privacidade Infantil</h2>
+        <p>Este app não coleta intencionalmente informações de crianças menores de 13 anos.</p>
+      </section>
+      <section>
+        <h2>Alterações nesta Política</h2>
+        <p>Se atualizarmos esta política, a nova versão será publicada nesta URL.</p>
+      </section>
+      <section>
+        <h2>Contato</h2>
+        <p>Dúvidas sobre privacidade? Entre em contato conosco em <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- RUSSIAN -->
+    <div lang-content="ru">
+      <section>
+        <h2>Обзор</h2>
+        <p>GeoTag Camera — приложение, в котором конфиденциальность стоит на первом месте. Мы не собираем, не передаём и не храним личные данные на внешних серверах. Всё остаётся на вашем устройстве.</p>
+      </section>
+      <section>
+        <h2>Данные, которые мы не собираем</h2>
+        <p>Мы не собираем:</p>
+        <ul>
+          <li>Личные данные (имя, email, аккаунт)</li>
+          <li>Историю местоположения или GPS-маршруты</li>
+          <li>Фотографии или содержимое изображений</li>
+          <li>Аналитику использования или отчёты о сбоях</li>
+          <li>Идентификаторы рекламы</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Запрашиваемые разрешения</h2>
+        <p><strong>Камера</strong> — Необходима для съёмки фотографий. Изображения полностью обрабатываются на устройстве и сохраняются в вашей фототеке.</p>
+        <p style="margin-top:10px"><strong>Местоположение</strong> — Используется для встраивания GPS-координат, адреса и высоты в метаданные фото (EXIF). Местоположение считывается один раз при каждой съёмке и никогда не сохраняется и не передаётся нами.</p>
+        <p style="margin-top:10px"><strong>Фототека</strong> — Необходима для сохранения геотегированных фото в фотоплёнку и, по желанию, импорта существующих фотографий. Мы не читаем и не передаём ваши фотографии.</p>
+      </section>
+      <section>
+        <h2>Сторонние сервисы</h2>
+        <p>GeoTag Camera не интегрирует никаких сторонних SDK для аналитики, рекламы или отслеживания. Данные не передаются третьим лицам.</p>
+      </section>
+      <section>
+        <h2>Конфиденциальность детей</h2>
+        <p>Приложение намеренно не собирает информацию у детей младше 13 лет.</p>
+      </section>
+      <section>
+        <h2>Изменения политики</h2>
+        <p>Если мы обновим эту политику, новая версия будет опубликована по этому URL.</p>
+      </section>
+      <section>
+        <h2>Контакты</h2>
+        <p>Вопросы о конфиденциальности? Напишите нам на <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- UKRAINIAN -->
+    <div lang-content="uk">
+      <section>
+        <h2>Огляд</h2>
+        <p>GeoTag Camera — застосунок, у якому конфіденційність стоїть на першому місці. Ми не збираємо, не передаємо та не зберігаємо особисті дані на зовнішніх серверах. Усе залишається на вашому пристрої.</p>
+      </section>
+      <section>
+        <h2>Дані, які ми не збираємо</h2>
+        <p>Ми не збираємо:</p>
+        <ul>
+          <li>Особисті дані (ім'я, email, обліковий запис)</li>
+          <li>Історію місцезнаходження або GPS-маршрути</li>
+          <li>Фотографії або вміст зображень</li>
+          <li>Аналітику використання або звіти про збої</li>
+          <li>Ідентифікатори реклами</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Дозволи, які ми запитуємо</h2>
+        <p><strong>Камера</strong> — Необхідна для зйомки фотографій. Зображення повністю обробляються на пристрої та зберігаються у вашій фотобібліотеці.</p>
+        <p style="margin-top:10px"><strong>Місцезнаходження</strong> — Використовується для вбудовування GPS-координат, адреси та висоти в метадані фото (EXIF). Місцезнаходження зчитується один раз при кожній зйомці й ніколи не зберігається та не передається нами.</p>
+        <p style="margin-top:10px"><strong>Фотобібліотека</strong> — Необхідна для збереження геотегованих фото у фотоплівку та, за бажанням, імпорту наявних фотографій. Ми не читаємо та не передаємо ваші фотографії.</p>
+      </section>
+      <section>
+        <h2>Сторонні сервіси</h2>
+        <p>GeoTag Camera не інтегрує жодних сторонніх SDK для аналітики, реклами або відстеження. Дані не передаються третім особам.</p>
+      </section>
+      <section>
+        <h2>Конфіденційність дітей</h2>
+        <p>Застосунок навмисно не збирає інформацію від дітей молодше 13 років.</p>
+      </section>
+      <section>
+        <h2>Зміни до цієї політики</h2>
+        <p>Якщо ми оновимо цю політику, нова версія буде опублікована за цією URL-адресою.</p>
+      </section>
+      <section>
+        <h2>Контакти</h2>
+        <p>Питання щодо конфіденційності? Напишіть нам на <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+    <!-- CHINESE SIMPLIFIED -->
+    <div lang-content="zh-Hans">
+      <section>
+        <h2>概述</h2>
+        <p>GeoTag Camera 是一款以隐私为先的应用程序。我们不会在外部服务器上收集、传输或存储任何个人数据。一切数据均保留在您的设备上。</p>
+      </section>
+      <section>
+        <h2>我们不收集的数据</h2>
+        <p>我们不收集：</p>
+        <ul>
+          <li>个人信息（姓名、电子邮件、账户）</li>
+          <li>位置历史记录或 GPS 轨迹</li>
+          <li>照片或图像内容</li>
+          <li>使用分析或崩溃报告</li>
+          <li>广告标识符</li>
+        </ul>
+      </section>
+      <section>
+        <h2>我们请求的权限</h2>
+        <p><strong>相机</strong> — 拍照所需。图像完全在设备上处理并保存到您的照片库中。</p>
+        <p style="margin-top:10px"><strong>位置</strong> — 用于将 GPS 坐标、地址和海拔高度嵌入照片元数据 (EXIF)。您的位置在每次拍摄时仅读取一次，我们从不存储或传输。</p>
+        <p style="margin-top:10px"><strong>照片库</strong> — 将地理标记的照片保存到相机胶卷以及可选导入现有照片所需。我们不读取或传输您的照片。</p>
+      </section>
+      <section>
+        <h2>第三方服务</h2>
+        <p>GeoTag Camera 未集成任何第三方分析、广告或追踪 SDK。我们不与第三方共享任何数据。</p>
+      </section>
+      <section>
+        <h2>儿童隐私</h2>
+        <p>本应用不会故意收集 13 岁以下儿童的任何信息。</p>
+      </section>
+      <section>
+        <h2>本政策的变更</h2>
+        <p>如果我们更新本政策，新版本将发布在此 URL。</p>
+      </section>
+      <section>
+        <h2>联系我们</h2>
+        <p>有关隐私的问题？请发送电子邮件至 <a href="mailto:support@geotag.camera" style="color:var(--accent)">support@geotag.camera</a></p>
+      </section>
+    </div>
+
+  </div><!-- /.policy-body -->
+</main>
+
+<script>
+  const LANG_MAP = {
+    'en': 'en', 'en-US': 'en', 'en-GB': 'en', 'en-AU': 'en',
+    'de': 'de', 'de-DE': 'de', 'de-AT': 'de', 'de-CH': 'de',
+    'es': 'es', 'es-ES': 'es', 'es-MX': 'es', 'es-AR': 'es',
+    'fr': 'fr', 'fr-FR': 'fr', 'fr-CA': 'fr', 'fr-BE': 'fr',
+    'hi': 'hi', 'hi-IN': 'hi',
+    'it': 'it', 'it-IT': 'it',
+    'ja': 'ja', 'ja-JP': 'ja',
+    'ko': 'ko', 'ko-KR': 'ko',
+    'pt': 'pt-BR', 'pt-BR': 'pt-BR', 'pt-PT': 'pt-BR',
+    'ru': 'ru', 'ru-RU': 'ru',
+    'uk': 'uk', 'uk-UA': 'uk',
+    'zh': 'zh-Hans', 'zh-CN': 'zh-Hans', 'zh-Hans': 'zh-Hans', 'zh-TW': 'zh-Hans', 'zh-Hant': 'zh-Hans'
+  };
+
+  function detectLang() {
+    const langs = navigator.languages || [navigator.language || 'en'];
+    for (const l of langs) {
+      if (LANG_MAP[l]) return LANG_MAP[l];
+      const short = l.split('-')[0];
+      if (LANG_MAP[short]) return LANG_MAP[short];
+    }
+    return 'en';
+  }
+
+  function switchLang(lang) {
+    document.querySelectorAll('[lang-content]').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('lang-content') === lang);
+    });
+    document.documentElement.lang = lang;
+  }
+
+  const select = document.getElementById('langSelect');
+
+  // Set initial language
+  const initial = new URLSearchParams(location.search).get('lang') || detectLang();
+  const validLangs = Array.from(select.options).map(o => o.value);
+  const chosen = validLangs.includes(initial) ? initial : 'en';
+  select.value = chosen;
+  switchLang(chosen);
+
+  select.addEventListener('change', () => {
+    const l = select.value;
+    switchLang(l);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', l);
+    history.replaceState(null, '', url);
+  });
+</script>
+</body>
+</html>
